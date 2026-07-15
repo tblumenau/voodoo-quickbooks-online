@@ -1,0 +1,41 @@
+{
+  "Id": "239",
+  "SyncToken": "2",
+  "DocNumber": "1047",
+  "TxnDate": "2026-07-15",
+  "CustomerRef": {"value": "58", "name": "Acme Distribution"},
+  "Line": [
+    {
+      "Id": "1",
+      "Description": "Widget A - blue",
+      "Amount": 50.0,
+      "DetailType": "SalesItemLineDetail",
+      "SalesItemLineDetail": {
+        "ItemRef": {"value": "101", "name": "Widget A"},
+        "UnitPrice": 25.0,
+        "Qty": 2
+      }
+    },
+    {
+      "Id": "2",
+      "Description": "Widget B - red",
+      "Amount": 18.0,
+      "DetailType": "SalesItemLineDetail",
+      "SalesItemLineDetail": {
+        "ItemRef": {"value": "102", "name": "Widget B"},
+        "UnitPrice": 18.0,
+        "Qty": 1
+      }
+    },
+    {
+      "Id": "3",
+      "Amount": 68.0,
+      "DetailType": "SubTotalLineDetail",
+      "SubTotalLineDetail": {}
+    }
+  ],
+  "MetaData": {
+    "CreateTime": "2026-07-15T09:00:00-05:00",
+    "LastUpdatedTime": "2026-07-15T09:01:00-05:00"
+  }
+}

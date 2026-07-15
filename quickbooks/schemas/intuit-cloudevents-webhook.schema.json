@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/intuit-cloudevents-webhook.schema.json",
+  "title": "QuickBooks Online CloudEvents webhook batch",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "type", "intuitaccountid", "intuitentityid"],
+    "properties": {
+      "specversion": {"type": "string"},
+      "id": {"type": "string", "minLength": 1},
+      "source": {"type": "string"},
+      "type": {"type": "string", "pattern": "^qbo\\.[a-z0-9]+\\.[a-z]+\\.v[0-9]+$"},
+      "time": {"type": "string"},
+      "intuitaccountid": {"type": "string", "minLength": 1},
+      "intuitentityid": {"type": "string", "minLength": 1},
+      "datacontenttype": {"type": "string"}
+    },
+    "additionalProperties": true
+  }
+}

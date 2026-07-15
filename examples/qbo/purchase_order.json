@@ -1,0 +1,29 @@
+{
+  "Id": "501",
+  "SyncToken": "3",
+  "DocNumber": "PO-2031",
+  "TxnDate": "2026-07-15",
+  "VendorRef": {"value": "19", "name": "Example Components Inc."},
+  "Line": [
+    {
+      "Id": "1",
+      "Description": "Widget A replenishment",
+      "DetailType": "ItemBasedExpenseLineDetail",
+      "ItemBasedExpenseLineDetail": {
+        "ItemRef": {"value": "101", "name": "Widget A"},
+        "UnitPrice": 12.0,
+        "Qty": 20
+      }
+    },
+    {
+      "Id": "2",
+      "Description": "Cable replenishment",
+      "DetailType": "ItemBasedExpenseLineDetail",
+      "ItemBasedExpenseLineDetail": {
+        "ItemRef": {"value": "103", "name": "Cable 10 ft"},
+        "UnitPrice": 4.0,
+        "Qty": 40
+      }
+    }
+  ]
+}

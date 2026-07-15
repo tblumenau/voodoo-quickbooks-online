@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/device-command-batch.schema.json",
+  "title": "Voodoo command batch",
+  "type": "object",
+  "required": ["commands"],
+  "properties": {
+    "event_id": {"type": ["string", "null"]},
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["command"],
+        "oneOf": [
+          {"required": ["device_id"], "not": {"required": ["location"]}},
+          {"required": ["location"], "not": {"required": ["device_id"]}}
+        ],
+        "properties": {
+          "device_id": {"type": "string", "minLength": 1},
+          "location": {"type": "string", "minLength": 1},
+          "command": {"type": "string"},
+          "seconds": {"type": "integer", "minimum": 0},
+          "color": {"type": "string"},
+          "sound": {"type": "string"},
+          "line1": {"type": "string"},
+          "line2": {"type": "string"},
+          "line3": {"type": "string"},
+          "line4": {"type": "string"},
+          "line5": {"type": "string"},
+          "quantity": {"type": "integer"},
+          "barcode": {"type": "string"},
+          "qrcode": {"type": "string"},
+          "arrow": {"type": "string"},
+          "icon": {"type": "string"},
+          "nonce": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

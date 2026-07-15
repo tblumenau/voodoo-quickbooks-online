@@ -1,0 +1,151 @@
+# QuickBooks Online entity-to-Voodoo behavior
+#
+# This file is meant to be adapted. A rule answers four approachable questions:
+#
+#   1. Which QBO object changed?                         entity
+#   2. Which change should count?                        operations / filters
+#   3. Should it make direct lights or a Voodoo Order?  action
+#   4. What should the operator see?                     command templates
+#
+# Most display-text, color, timing, and workflow changes can be made here
+# without changing Python. Keep DRY_RUN=true, edit one small thing, and preview:
+#
+#   python scripts/map_qbo_payload.py --env-file .env --entity Invoice \
+#     --rule invoice_created_direct examples/qbo/invoice.json
+#
+# Only invoice_created_direct is enabled initially. The other rules are working
+# examples to copy or enable after their business trigger has been verified in a
+# QBO sandbox. Enabling two matching Invoice rules intentionally runs both.
+
+# These values are inherited by a rule unless that rule supplies an override.
+defaults:
+  seconds: 120
+  color: g
+  sound: none
+  send_quantity: true
+  # "skip" keeps mapped lines moving and reports unmapped lines in the result.
+  # An Order rule normally uses "error" so it cannot create a partial Order by
+  # accident.
+  on_unmapped: skip
+
+rules:
+  # The simplest default path: a newly created Invoice lights each mapped
+  # outbound item location. "Manual" permits safe CLI/API previews.
+  - name: invoice_created_direct
+    enabled: true
+    entity: Invoice
+    operations: [Create, Manual]
+    action: direct
+    direction: outbound
+    command:
+      command: flash
+      # Text in braces comes from the QBO line, transaction, or item map. Plain
+      # text can be changed freely. Available values are documented in
+      # docs/WORKFLOWS.md.
+      line1: "{sku}  x{qty}"
+      line2: "{warehouse}:{bin}"
+      line3: "{description}"
+      line4: "INV {doc_number}"
+      line5: "{customer}"
+      barcode: "{barcode}"
+      # SyncToken identifies the current QBO version. Including it makes a later
+      # update a distinct physical instruction while deduplicating an exact
+      # webhook retry for the same version.
+      nonce: "qbo:{realm_id}:Invoice:{entity_id}:line:{line_id}:sync:{sync_token}"
+
+  # Useful for cash-and-carry or counter workflows in which creating a Sales
+  # Receipt really does release physical work.
+  - name: sales_receipt_created_direct
+    enabled: false
+    entity: SalesReceipt
+    operations: [Create, Manual]
+    action: direct
+    direction: outbound
+    color: b
+    command:
+      line1: "{sku}  x{qty}"
+      line2: "{warehouse}:{bin}"
+      line3: "SALE {doc_number}"
+      line4: "{customer}"
+      barcode: "{barcode}"
+
+  # Estimate status names and business meaning vary. Inspect a real sandbox
+  # Estimate returned by the API before deciding which values release a pre-pick.
+  - name: accepted_estimate_direct
+    enabled: false
+    entity: Estimate
+    operations: [Create, Update, Manual]
+    action: direct
+    direction: outbound
+    statuses: [Accepted, Closed]
+    command:
+      line1: "{sku}  x{qty}"
+      line2: "{warehouse}:{bin}"
+      line3: "EST {doc_number}"
+      line4: "{customer}"
+
+  # "inbound" selects receive_* targets when supplied and otherwise falls back
+  # to the row's outbound target. Keep the target kind consistent: a row using
+  # device_id should normally use receive_device_id, while a row using location
+  # should normally use receive_location. See docs/ITEM_MAPPING.md.
+  - name: purchase_order_receiving_direct
+    enabled: false
+    entity: PurchaseOrder
+    operations: [Create, Update, Manual]
+    action: direct
+    direction: inbound
+    color: y
+    command:
+      line1: "RECEIVE {sku}"
+      line2: "QTY {qty}"
+      line3: "TO {warehouse}:{bin}"
+      line4: "PO {doc_number}"
+      line5: "{vendor}"
+      barcode: "{barcode}"
+
+  # This alert fires when QtyOnHand is less than OR EQUAL TO the chosen
+  # threshold. Without an explicit threshold, the QBO ReorderPoint is used.
+  - name: inventory_low_stock_alert
+    enabled: false
+    entity: Item
+    operations: [Update, Manual]
+    action: low_stock
+    direction: outbound
+    color: r
+    sound: beep
+    # Add a rule-level line such as "threshold: 5" to use one fixed value for
+    # every item handled by this rule.
+    command:
+      line1: "LOW STOCK"
+      line2: "{sku}"
+      line3: "ON HAND {qty}"
+      line4: "REORDER {reorder_point}"
+      line5: "{warehouse}:{bin}"
+
+  # Order mode groups all mapped Invoice lines into one Voodoo Order. It is an
+  # alternative to invoice_created_direct, not usually something to enable
+  # alongside it. Order quantities must be whole numbers in this sample.
+  - name: invoice_to_voodoo_order
+    enabled: false
+    entity: Invoice
+    operations: [Create, Update, Manual]
+    action: order
+    direction: outbound
+    on_unmapped: error
+    replace_existing: true
+    launch: false
+    # The QBO entity ID is stable even if a user edits the visible DocNumber.
+    order_number: "QBO-{realm_id}-INV-{entity_id}"
+    shipment_number: "{doc_number}"
+
+  # This companion rule derives the same stable order number from a Void or
+  # Delete notification, aborts it, and then removes it. Observe real sandbox
+  # notifications before enabling lifecycle automation.
+  - name: invoice_void_delete_voodoo_order
+    enabled: false
+    entity: Invoice
+    operations: [Void, Delete]
+    action: order_actions
+    direction: outbound
+    order_number: "QBO-{realm_id}-INV-{entity_id}"
+    actions: [abort, delete]

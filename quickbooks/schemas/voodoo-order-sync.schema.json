@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/voodoo-order-sync.schema.json",
+  "title": "Voodoo Order synchronization request",
+  "type": "object",
+  "required": ["order"],
+  "properties": {
+    "event_id": {"type": ["string", "null"]},
+    "replace_existing": {"type": "boolean"},
+    "launch": {"type": "boolean"},
+    "order": {
+      "type": "object",
+      "required": ["order_number"],
+      "oneOf": [
+        {"required": ["shipments"], "not": {"required": ["items"]}},
+        {"required": ["items"], "not": {"required": ["shipments"]}}
+      ],
+      "properties": {
+        "order_number": {"type": "string", "minLength": 1},
+        "voodoo_nonce": {"type": "string"},
+        "shipments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["shipment_number", "items"],
+            "properties": {
+              "shipment_number": {"type": "string", "minLength": 1},
+              "voodoo_nonce": {"type": "string"},
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"$ref": "#/$defs/orderItem"}
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/orderItem"}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "orderItem": {
+      "type": "object",
+      "required": ["ordered_quantity"],
+      "anyOf": [
+        {"required": ["name"]},
+        {"required": ["SKU"]},
+        {"required": ["UPC"]}
+      ],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "SKU": {"type": "string", "minLength": 1},
+        "UPC": {"type": "string", "minLength": 1},
+        "ordered_quantity": {"type": "integer", "minimum": 0},
+        "quantity_fulfilled": {"type": "integer", "minimum": 0},
+        "warehouse_location": {"type": "string"},
+        "deviceid": {"type": "string"},
+        "voodoo_nonce": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

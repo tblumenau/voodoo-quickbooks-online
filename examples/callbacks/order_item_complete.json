@@ -1,0 +1,10 @@
+{
+  "order_event": "item_fulfilled",
+  "order_number": "QBO-123456789012345-INV-239",
+  "shipment_number": "1047",
+  "SKU": "VR-WIDGET-A",
+  "voodoo_nonce": "qbo:123456789012345:Invoice:239:line:1",
+  "ordered_quantity": 2,
+  "quantity_fulfilled": 2,
+  "quantity_remaining": 0
+}

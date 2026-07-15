@@ -1,0 +1,22 @@
+[
+  {
+    "specversion": "1.0",
+    "id": "0c56d9c2-5a38-4ce4-8b5a-123456789abc",
+    "source": "https://quickbooks.api.intuit.com",
+    "type": "qbo.invoice.created.v1",
+    "time": "2026-07-15T14:01:13.000Z",
+    "intuitaccountid": "123456789012345",
+    "intuitentityid": "239",
+    "datacontenttype": "application/json"
+  },
+  {
+    "specversion": "1.0",
+    "id": "6d20fda4-c657-4af8-b292-123456789abc",
+    "source": "https://quickbooks.api.intuit.com",
+    "type": "qbo.item.updated.v1",
+    "time": "2026-07-15T14:01:14.000Z",
+    "intuitaccountid": "123456789012345",
+    "intuitentityid": "101",
+    "datacontenttype": "application/json"
+  }
+]

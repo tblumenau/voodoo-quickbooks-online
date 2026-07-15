@@ -1,0 +1,27 @@
+{
+  "event_id": "qbo-invoice-239-sync-2",
+  "replace_existing": true,
+  "launch": false,
+  "order": {
+    "order_number": "QBO-123456789012345-INV-239",
+    "voodoo_nonce": "qbo:123456789012345:Invoice:239",
+    "shipments": [
+      {
+        "shipment_number": "1047",
+        "voodoo_nonce": "qbo:123456789012345:Invoice:239:shipment:1047",
+        "items": [
+          {
+            "name": "Widget A",
+            "SKU": "Widget A",
+            "UPC": "012345678901",
+            "ordered_quantity": 2,
+            "quantity_fulfilled": 0,
+            "warehouse_location": "A-01-01",
+            "deviceid": "DEMO-DEVICE-001",
+            "voodoo_nonce": "qbo:123456789012345:Invoice:239:line:1"
+          }
+        ]
+      }
+    ]
+  }
+}

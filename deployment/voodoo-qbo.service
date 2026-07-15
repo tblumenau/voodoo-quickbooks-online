@@ -1,0 +1,43 @@
+[Unit]
+Description=Voodoo QuickBooks Online Plus/Advanced Adapter
+# QBO, Intuit OAuth, Voodoo, and optional feedback all need normal networking.
+# network-online is a startup ordering aid, not an external-service health check.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Run application code without root privilege. File/directory ownership must
+# still let this account read customer config/TLS material and write STATE_DIR.
+User=voodoo-qbo
+Group=voodoo-qbo
+# These paths intentionally match the installer's default target. Change all of
+# them together if you build and test a custom installation layout.
+WorkingDirectory=/opt/voodoo-quickbooks-online
+EnvironmentFile=/etc/voodoo-qbo.env
+ExecStart=/opt/voodoo-quickbooks-online/.venv/bin/python /opt/voodoo-quickbooks-online/server.py
+# Restart unexpected failures, but let a deliberate systemctl stop remain stopped.
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Files created by the process are private unless code requests stricter access.
+UMask=0077
+# The remaining directives narrow what a compromised adapter process can change.
+# ProtectSystem makes the host filesystem read-only; ReadWritePaths opens only
+# the SQLite/log directory needed by this sample.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/voodoo-qbo
+# The adapter does not need to tune kernels, load modules, manage control groups,
+# request real-time scheduling, or create set-user-ID/set-group-ID files.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

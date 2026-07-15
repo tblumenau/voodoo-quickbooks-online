@@ -1,0 +1,20 @@
+{
+  "Id": "401",
+  "SyncToken": "1",
+  "DocNumber": "EST-77",
+  "TxnStatus": "Accepted",
+  "TxnDate": "2026-07-15",
+  "CustomerRef": {"value": "58", "name": "Acme Distribution"},
+  "Line": [
+    {
+      "Id": "1",
+      "Description": "Widget A",
+      "DetailType": "SalesItemLineDetail",
+      "SalesItemLineDetail": {
+        "ItemRef": {"value": "101", "name": "Widget A"},
+        "UnitPrice": 25.0,
+        "Qty": 5
+      }
+    }
+  ]
+}

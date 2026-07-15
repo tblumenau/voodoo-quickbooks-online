@@ -1,0 +1,20 @@
+{
+  "Id": "310",
+  "SyncToken": "0",
+  "DocNumber": "SR-1008",
+  "TxnDate": "2026-07-15",
+  "CustomerRef": {"value": "58", "name": "Walk-in Counter"},
+  "Line": [
+    {
+      "Id": "1",
+      "Description": "Cable 10 ft",
+      "Amount": 30.0,
+      "DetailType": "SalesItemLineDetail",
+      "SalesItemLineDetail": {
+        "ItemRef": {"value": "103", "name": "Cable 10 ft"},
+        "UnitPrice": 10.0,
+        "Qty": 3
+      }
+    }
+  ]
+}

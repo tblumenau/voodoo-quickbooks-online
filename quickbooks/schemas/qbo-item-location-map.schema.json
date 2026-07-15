@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/qbo-item-location-map.schema.json",
+  "title": "Logical schema for each item_locations.csv row",
+  "type": "object",
+  "anyOf": [
+    {"required": ["item_id"]},
+    {"required": ["sku"]},
+    {"required": ["item_name"]}
+  ],
+  "properties": {
+    "realm_id": {"type": "string"},
+    "item_id": {"type": "string"},
+    "sku": {"type": "string"},
+    "item_name": {"type": "string"},
+    "device_id": {"type": "string"},
+    "location": {"type": "string"},
+    "bin": {"type": "string"},
+    "warehouse": {"type": "string"},
+    "receive_device_id": {"type": "string"},
+    "receive_location": {"type": "string"},
+    "receive_bin": {"type": "string"},
+    "barcode": {"type": "string"},
+    "enabled": {"type": ["boolean", "string"]}
+  },
+  "additionalProperties": false
+}

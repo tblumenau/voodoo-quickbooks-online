@@ -1,0 +1,11 @@
+{
+  "Id": "101",
+  "SyncToken": "4",
+  "Name": "Widget A",
+  "Sku": "VR-WIDGET-A",
+  "Type": "Inventory",
+  "QtyOnHand": 3,
+  "ReorderPoint": 5,
+  "Active": true,
+  "MetaData": {"LastUpdatedTime": "2026-07-15T10:00:00-05:00"}
+}

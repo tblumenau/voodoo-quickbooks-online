@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/voodoo-callback.schema.json",
+  "title": "Voodoo device or order callback",
+  "type": "object",
+  "anyOf": [
+    {"required": ["acknack"]},
+    {"required": ["order_event"]}
+  ],
+  "properties": {
+    "acknack": {"type": "string"},
+    "order_event": {"type": "string"},
+    "voodoo_nonce": {"type": "string"},
+    "nonce": {"type": "string"},
+    "deviceid": {"type": "string"},
+    "quantity": {"type": ["integer", "string"]},
+    "order_number": {"type": "string"},
+    "shipment_number": {"type": "string"}
+  },
+  "additionalProperties": true
+}

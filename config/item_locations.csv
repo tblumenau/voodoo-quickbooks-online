@@ -1,0 +1,4 @@
+realm_id,item_id,sku,item_name,device_id,location,bin,warehouse,receive_device_id,receive_location,receive_bin,barcode,enabled
+*,101,VR-WIDGET-A,Widget A,DEMO-DEVICE-001,,A-01-01,MAIN,RECEIVE-001,,RECEIVING,012345678901,true
+*,102,VR-WIDGET-B,Widget B,,PICK-B-02-03,B-02-03,MAIN,,RECEIVE-B,STAGE-B,012345678902,true
+*,103,VR-CABLE-10,Cable 10 ft,DEMO-DEVICE-003,,C-04-02,MAIN,RECEIVE-003,,RECEIVING,012345678903,true

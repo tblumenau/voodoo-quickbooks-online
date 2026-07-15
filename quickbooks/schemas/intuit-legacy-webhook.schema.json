@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/intuit-legacy-webhook.schema.json",
+  "title": "Legacy QuickBooks Online webhook notification",
+  "type": "object",
+  "required": ["eventNotifications"],
+  "properties": {
+    "eventNotifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["realmId", "dataChangeEvent"],
+        "properties": {
+          "realmId": {"type": "string"},
+          "dataChangeEvent": {
+            "type": "object",
+            "required": ["entities"],
+            "properties": {
+              "entities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "id", "operation"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "id": {"type": "string"},
+                    "operation": {"type": "string"},
+                    "lastUpdated": {"type": "string"}
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

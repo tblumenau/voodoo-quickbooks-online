@@ -1,0 +1,35 @@
+{
+  "event_id": "manual-demo-1047",
+  "commands": [
+    {
+      "device_id": "DEMO-DEVICE-001",
+      "command": "flash",
+      "seconds": 120,
+      "color": "g",
+      "sound": "none",
+      "line1": "VR-WIDGET-A  x2",
+      "line2": "MAIN:A-01-01",
+      "line3": "Widget A - blue",
+      "line4": "INV 1047",
+      "line5": "Acme Distribution",
+      "quantity": 2,
+      "barcode": "012345678901",
+      "nonce": "qbo:123456789012345:Invoice:239:line:1:sync:2"
+    },
+    {
+      "location": "PICK-B-02-03",
+      "command": "flash",
+      "seconds": 120,
+      "color": "g",
+      "sound": "none",
+      "line1": "VR-WIDGET-B  x1",
+      "line2": "MAIN:B-02-03",
+      "line3": "Widget B - red",
+      "line4": "INV 1047",
+      "line5": "Acme Distribution",
+      "quantity": 1,
+      "barcode": "012345678902",
+      "nonce": "qbo:123456789012345:Invoice:239:line:2:sync:2"
+    }
+  ]
+}

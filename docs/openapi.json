@@ -1,0 +1,1847 @@
+{
+  "components": {
+    "schemas": {
+      "CDCRequest": {
+        "additionalProperties": false,
+        "description": "Request QuickBooks Change Data Capture for selected entity types.\n\n``changed_since`` is an ISO-8601 watermark within Intuit's CDC history\nwindow.  With ``process=False`` the response is inspection-only; enabling\nit also queues recognized records for normal worker processing.",
+        "properties": {
+          "changed_since": {
+            "title": "Changed Since",
+            "type": "string"
+          },
+          "entities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Entities",
+            "type": "array"
+          },
+          "process": {
+            "default": false,
+            "title": "Process",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "changed_since"
+        ],
+        "title": "CDCRequest",
+        "type": "object"
+      },
+      "CommandBatchRequest": {
+        "additionalProperties": false,
+        "description": "A caller-supplied batch containing at least one direct command.",
+        "properties": {
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceCommand"
+            },
+            "minItems": 1,
+            "title": "Commands",
+            "type": "array"
+          },
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          }
+        },
+        "required": [
+          "commands"
+        ],
+        "title": "CommandBatchRequest",
+        "type": "object"
+      },
+      "DeviceCommand": {
+        "additionalProperties": true,
+        "description": "One instruction for an exact Voodoo device or a Location Alias.\n\nCommon display fields are explicit for validation and editor help.  Extra\nVoodoo fields are allowed, so adding a supported optional feature usually\nrequires only a mapping/configuration change.",
+        "properties": {
+          "arrow": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrow"
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "g",
+            "title": "Color"
+          },
+          "command": {
+            "default": "flash",
+            "title": "Command",
+            "type": "string"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "line1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line1"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line2"
+          },
+          "line3": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line3"
+          },
+          "line4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line4"
+          },
+          "line5": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line5"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "nonce": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nonce"
+          },
+          "qrcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qrcode"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "seconds": {
+            "default": 120,
+            "minimum": 0.0,
+            "title": "Seconds",
+            "type": "integer"
+          },
+          "sound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "none",
+            "title": "Sound"
+          }
+        },
+        "title": "DeviceCommand",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "OrderActionRequest": {
+        "additionalProperties": false,
+        "description": "Optional event identity for a launch or abort request.",
+        "properties": {
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          }
+        },
+        "title": "OrderActionRequest",
+        "type": "object"
+      },
+      "OrderSyncRequest": {
+        "additionalProperties": false,
+        "description": "Request to create/replace an order and optionally launch it.",
+        "properties": {
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "launch": {
+            "default": false,
+            "title": "Launch",
+            "type": "boolean"
+          },
+          "order": {
+            "$ref": "#/components/schemas/VoodooOrder"
+          },
+          "replace_existing": {
+            "default": true,
+            "title": "Replace Existing",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "order"
+        ],
+        "title": "OrderSyncRequest",
+        "type": "object"
+      },
+      "QBOEntityRequest": {
+        "additionalProperties": false,
+        "description": "Ask the adapter to fetch and process one QBO entity manually.\n\n``rule=None`` allows every matching rule; naming a rule is useful for a\ncontrolled test.  ``operation`` simulates the event operation used by rule\nfilters, and ``event_id`` gives the request a stable retry identity.",
+        "properties": {
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "operation": {
+            "default": "Manual",
+            "title": "Operation",
+            "type": "string"
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          }
+        },
+        "title": "QBOEntityRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VoodooOrder": {
+        "additionalProperties": true,
+        "description": "An order using either shipments or one top-level item list.\n\nSupporting both shapes makes the starter adaptable to simple and grouped\nworkflows.  Requiring exactly one prevents an ambiguous API request.",
+        "properties": {
+          "items": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/VoodooOrderItem"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Items"
+          },
+          "order_number": {
+            "minLength": 1,
+            "title": "Order Number",
+            "type": "string"
+          },
+          "shipments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/VoodooShipment"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipments"
+          }
+        },
+        "required": [
+          "order_number"
+        ],
+        "title": "VoodooOrder",
+        "type": "object"
+      },
+      "VoodooOrderItem": {
+        "additionalProperties": true,
+        "description": "One product line that a picker will fulfill in a Voodoo Order.\n\nAt least one human- or machine-readable identity is required.  Upper- and\nlower-case SKU/UPC inputs are accepted, while outgoing Voodoo JSON uses the\nAPI's expected upper-case field names.",
+        "properties": {
+          "SKU": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "UPC": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upc"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "deviceid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deviceid"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "ordered_quantity": {
+            "minimum": 0.0,
+            "title": "Ordered Quantity",
+            "type": "integer"
+          },
+          "quantity_fulfilled": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Quantity Fulfilled",
+            "type": "integer"
+          },
+          "warehouse_location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warehouse Location"
+          }
+        },
+        "required": [
+          "ordered_quantity"
+        ],
+        "title": "VoodooOrderItem",
+        "type": "object"
+      },
+      "VoodooShipment": {
+        "additionalProperties": true,
+        "description": "A named, non-empty group of items within a Voodoo Order.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VoodooOrderItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "shipment_number": {
+            "minLength": 1,
+            "title": "Shipment Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shipment_number",
+          "items"
+        ],
+        "title": "VoodooShipment",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "QuickBooks Online Plus/Advanced webhooks and OAuth, direct Voodoo device lighting, optional Voodoo Orders, CDC reconciliation, and callbacks.",
+    "title": "Voodoo QuickBooks Online Adapter",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Show the service identity and the two most useful discovery links.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Root  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Root"
+      }
+    },
+    "/healthz": {
+      "get": {
+        "description": "Confirm that the Python process can answer HTTP requests.\n\nThis liveness check intentionally does not call QBO or Voodoo; a\ndependency outage should not cause a process supervisor to restart an\notherwise healthy adapter repeatedly.",
+        "operationId": "health_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/oauth/qbo/callback": {
+      "get": {
+        "description": "Validate Intuit's browser callback and store an encrypted token pair.\n\nThis route does not use the administrative API key because Intuit's\nbrowser redirect cannot provide it.  Integrity instead comes from the\nhigh-entropy, stored, single-use ``state`` value.",
+        "operationId": "qbo_oauth_callback_oauth_qbo_callback_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "code",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "State",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "realmId",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Realmid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "error",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Error",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Qbo Oauth Callback Oauth Qbo Callback Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Qbo Oauth Callback"
+      }
+    },
+    "/oauth/qbo/connect": {
+      "get": {
+        "description": "Begin Intuit OAuth by redirecting an authenticated administrator.\n\nThe caller must supply the configured inbound credential.  Intuit then\npresents consent and returns to the callback route with a short-lived\nauthorization code and the one-time state created here.",
+        "operationId": "qbo_connect_oauth_qbo_connect_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Qbo Connect"
+      }
+    },
+    "/readyz": {
+      "get": {
+        "description": "Summarize configuration and basic local readiness.\n\nHTTP 200 currently requires a usable/simulated Voodoo client plus loaded\nrules and item-map rows.  OAuth and webhook checks are reported\nseparately but do not make this route fail, because direct/offline API\npaths remain useful before Intuit connection is complete.",
+        "operationId": "ready_readyz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ready"
+      }
+    },
+    "/v1/callbacks/voodoo": {
+      "get": {
+        "description": "Accept a legacy query-string callback using header authentication.\n\nQuery parameters begin as strings.  Known quantity fields are converted\nto integers when possible so GET and JSON POST callbacks produce similar\nforwarding envelopes; unfamiliar/non-numeric values remain unchanged.",
+        "operationId": "voodoo_callback_get_v1_callbacks_voodoo_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Voodoo Callback Get V1 Callbacks Voodoo Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Voodoo Callback Get"
+      },
+      "post": {
+        "description": "Accept a JSON Voodoo callback, audit it, and optionally forward it.\n\nCallback authentication reads configured HTTP headers; query-string API\nkeys are not accepted.  Keep payload logging disabled in production\nunless transaction/device details are intentionally being diagnosed.",
+        "operationId": "voodoo_callback_post_v1_callbacks_voodoo_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Voodoo Callback Post V1 Callbacks Voodoo Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Voodoo Callback Post"
+      }
+    },
+    "/v1/commands": {
+      "post": {
+        "description": "Send one or more already-normalized commands to Voodoo.\n\nUse this route when upstream middleware already knows the target device\nor Location Alias.  Each command is tracked independently, so retrying a\npartially failed batch does not repeat commands already completed.\n``DRY_RUN=true`` returns the proposed outbound requests without sending.",
+        "operationId": "commands_v1_commands_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commands"
+      }
+    },
+    "/v1/config": {
+      "get": {
+        "description": "List sanitized rule/map metadata and important non-secret modes.\n\nThis is useful after restart to confirm which files and environment were\nactually loaded.  Credentials and OAuth tokens are never returned.",
+        "operationId": "config_status_v1_config_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Config Status V1 Config Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Config Status"
+      }
+    },
+    "/v1/events/recent": {
+      "get": {
+        "description": "Return recent idempotency/audit entries for setup and troubleshooting.",
+        "operationId": "recent_events_v1_events_recent_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Recent Events V1 Events Recent Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recent Events"
+      }
+    },
+    "/v1/orders/sync": {
+      "post": {
+        "description": "Create or replace a Voodoo Order and optionally launch it.\n\n``replace_existing`` deletes the stable order number first; ``launch``\nbegins picking after creation.  Unlike direct command items, these\ninternal steps are not independently idempotency-tracked, so review\nstable order/replacement behavior before automatic retries in a custom\nworkflow.",
+        "operationId": "sync_order_v1_orders_sync_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync Order"
+      }
+    },
+    "/v1/orders/{order_number}": {
+      "delete": {
+        "description": "Delete a Voodoo Order; an already-absent order counts as complete.",
+        "operationId": "delete_order_v1_orders__order_number__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "required": true,
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Order"
+      }
+    },
+    "/v1/orders/{order_number}/abort": {
+      "post": {
+        "description": "Abort an existing Voodoo Order with event-level duplicate protection.",
+        "operationId": "abort_order_v1_orders__order_number__abort_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "required": true,
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OrderActionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Abort Order"
+      }
+    },
+    "/v1/orders/{order_number}/launch": {
+      "post": {
+        "description": "Launch an existing Voodoo Order with event-level duplicate protection.",
+        "operationId": "launch_order_v1_orders__order_number__launch_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_number",
+            "required": true,
+            "schema": {
+              "title": "Order Number",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OrderActionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launch Order"
+      }
+    },
+    "/v1/qbo/cdc/{realm_id}": {
+      "post": {
+        "description": "Run QBO Change Data Capture and optionally enqueue recognized records.\n\n``changed_since`` is a caller-managed watermark inside Intuit's history\nwindow.  With ``process=false`` this is inspection-only.  With\n``process=true``, deleted records become Delete jobs and every other\nrecord becomes Update\u2014not Create\u2014so Create-only rules will not recover a\nmissed creation through this endpoint without adding Update behavior.",
+        "operationId": "qbo_cdc_v1_qbo_cdc__realm_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "realm_id",
+            "required": true,
+            "schema": {
+              "title": "Realm Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CDCRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Qbo Cdc V1 Qbo Cdc  Realm Id  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Qbo Cdc"
+      }
+    },
+    "/v1/qbo/connections": {
+      "get": {
+        "description": "List connected QBO realm IDs and expiry metadata, never token values.",
+        "operationId": "qbo_connections_v1_qbo_connections_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Qbo Connections V1 Qbo Connections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Qbo Connections"
+      }
+    },
+    "/v1/qbo/connections/{realm_id}": {
+      "delete": {
+        "description": "Delete one local QBO token record without revoking Intuit consent.\n\nUse Intuit's application-management UI as well when the desired outcome\nis full authorization revocation rather than a local reconnect/reset.",
+        "operationId": "qbo_disconnect_v1_qbo_connections__realm_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "realm_id",
+            "required": true,
+            "schema": {
+              "title": "Realm Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Qbo Disconnect V1 Qbo Connections  Realm Id  Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Qbo Disconnect"
+      }
+    },
+    "/v1/qbo/entities/{realm_id}/{entity_type}/{entity_id}/process": {
+      "post": {
+        "description": "Fetch and process one QBO entity through matching configured rules.\n\nThis authenticated operator route is useful for a controlled test or\nrecovery.  Naming ``request.rule`` restricts the action to one rule;\nomitting it runs every enabled match.  It calls live QBO and may call\nlive Voodoo unless ``DRY_RUN=true``.",
+        "operationId": "process_qbo_entity_v1_qbo_entities__realm_id___entity_type___entity_id__process_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "realm_id",
+            "required": true,
+            "schema": {
+              "title": "Realm Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity_type",
+            "required": true,
+            "schema": {
+              "title": "Entity Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entity_id",
+            "required": true,
+            "schema": {
+              "title": "Entity Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QBOEntityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Process Qbo Entity"
+      }
+    },
+    "/v1/qbo/jobs/process-one": {
+      "post": {
+        "description": "Process at most one due job manually and report whether one was found.\n\nThis is useful with the background worker disabled during commissioning.\nIt does not reclaim a row already stranded in ``processing``.",
+        "operationId": "process_one_job_v1_qbo_jobs_process_one_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Process One Job V1 Qbo Jobs Process One Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Process One Job"
+      }
+    },
+    "/v1/qbo/jobs/recent": {
+      "get": {
+        "description": "Return recent webhook job states, attempts, results, and last errors.",
+        "operationId": "recent_qbo_jobs_v1_qbo_jobs_recent_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Recent Qbo Jobs V1 Qbo Jobs Recent Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recent Qbo Jobs"
+      }
+    },
+    "/v1/qbo/map/{entity_type}": {
+      "post": {
+        "description": "Preview one named rule against supplied QBO JSON without side effects.\n\nThis route does not fetch QBO or call Voodoo.  It is the safest way to\niterate on YAML templates and CSV rows before enabling a webhook rule.\nThe returned object is a mapping result; use its ``commands`` collection\nwhen constructing a separate ``/v1/commands`` request.",
+        "operationId": "map_qbo_payload_v1_qbo_map__entity_type__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "entity_type",
+            "required": true,
+            "schema": {
+              "title": "Entity Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "realm_id",
+            "required": false,
+            "schema": {
+              "default": "SAMPLE_REALM",
+              "title": "Realm Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rule",
+            "required": true,
+            "schema": {
+              "title": "Rule",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "operation",
+            "required": false,
+            "schema": {
+              "default": "Manual",
+              "title": "Operation",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-API-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Entity",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Map Qbo Payload V1 Qbo Map  Entity Type  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Map Qbo Payload"
+      }
+    },
+    "/v1/qbo/webhooks": {
+      "post": {
+        "description": "Accept an Intuit webhook, durably enqueue its changes, and answer 200.\n\nWith ``QBO_WEBHOOK_REQUIRE_SIGNATURE=true`` (the safe default), signature\nverification uses the exact raw bytes and occurs before JSON parsing.\nSetting it false deliberately accepts unsigned JSON and is suitable only\nfor an isolated local parser/intake exercise. This route makes no QBO or\nVoodoo network calls. Unexpected realms are counted as discarded and\nstill acknowledged, because retrying cannot make a realm authorized.\n\nA committed pending row survives a normal restart.  The current local\nqueue does not reclaim a row stranded as ``processing`` by a process\ncrash; inspect jobs and use CDC/manual recovery when evaluating that\noperational case.",
+        "operationId": "qbo_webhook_v1_qbo_webhooks_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Qbo Webhook"
+      }
+    }
+  }
+}
